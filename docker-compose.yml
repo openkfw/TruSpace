@@ -6,7 +6,10 @@ services:
   backend:
     container_name: truspace-backend
     # build or pull image determined by env variable BUILD_OR_PULL_IMAGES or --dev flag in start.sh
-    restart: on-failure
+    restart: unless-stopped
+    depends_on:
+      - ipfs0
+      - cluster0
     environment:
       NODE_ENV: ${NODE_ENV}
       PORT: ${API_PORT}
