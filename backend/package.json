@@ -42,7 +42,7 @@
     "morgan": "^1.10.0",
     "multer": "^2.0.2",
     "node-fetch": "^3.3.2",
-    "nodemailer": "^10.1.7",
+    "nodemailer": "^11.1.0",
     "ollama": "^0.5.12",
     "pdfkit": "^0.16.0",
     "sqlite": "^5.1.1",
