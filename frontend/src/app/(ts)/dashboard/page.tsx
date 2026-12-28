@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 
-import { useRouter } from "next/navigation";
+import Link from "next/link";
 import { useTranslations } from "next-intl";
 
 import { FileText, Folder, MessageCircle } from "lucide-react";
@@ -15,7 +15,6 @@ import { ChatMessage } from "@/modules/chats/domain";
 export default function Dashboard() {
    const { allDocuments, fetchAllDocuments } = useDocuments();
    const { availableWorkspaces } = useWorkspaceContext();
-   const router = useRouter();
    const [err, setErr] = useState(null);
    const [loading, setLoading] = useState(true);
    const { chats, error, isLoading } = useRecentChats();
@@ -71,6 +70,9 @@ export default function Dashboard() {
       transition-all duration-300 ease-out cursor-pointer before:absolute before:inset-0 before:bg-gradient-to-br before:from-blue-100 before:to-transparent dark:before:from-blue-900/20
       before:opacity-0 hover:before:opacity-100 before:transition-opacity before:duration-300`;
 
+   const cardLinkStyles =
+      "block rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-gray-900";
+
    const iconWrapStyles =
       "transition-transform duration-300 group-hover:scale-110 group-hover:text-blue-600";
 
@@ -87,14 +89,11 @@ export default function Dashboard() {
             ) : (
                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   {lastEditedDocument && (
-                     <Card
-                        className={cardBaseStyles}
-                        onClick={() =>
-                           router.push(
-                              `/workspace/${lastEditedDocument.meta.workspaceOrigin}/document/${lastEditedDocument.docId}`
-                           )
-                        }
+                     <Link
+                        href={`/workspace/${lastEditedDocument.meta.workspaceOrigin}/document/${lastEditedDocument.docId}`}
+                        className={cardLinkStyles}
                      >
+                     <Card className={cardBaseStyles}>
                         <CardHeader className="flex flex-row items-center gap-2 relative z-10">
                            <FileText
                               className={`text-blue-500 ${iconWrapStyles}`}
@@ -154,16 +153,14 @@ export default function Dashboard() {
                            )}
                         </CardContent>
                      </Card>
+                     </Link>
                   )}
                   {lastChatMessage && (
-                     <Card
-                        className={cardBaseStyles}
-                        onClick={() =>
-                           router.push(
-                              `/workspace/${lastChatMessage.meta.workspaceOrigin}/document/${lastChatMessage.meta.docId}`
-                           )
-                        }
+                     <Link
+                        href={`/workspace/${lastChatMessage.meta.workspaceOrigin}/document/${lastChatMessage.meta.docId}`}
+                        className={cardLinkStyles}
                      >
+                     <Card className={cardBaseStyles}>
                         <CardHeader className="flex flex-row items-center gap-2 relative z-10">
                            <MessageCircle
                               className={`text-blue-500 ${iconWrapStyles}`}
@@ -221,6 +218,7 @@ export default function Dashboard() {
                            )}
                         </CardContent>
                      </Card>
+                     </Link>
                   )}
                </div>
             )}
@@ -236,14 +234,11 @@ export default function Dashboard() {
             ) : (
                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   {recentlyAddedWorkspace && (
-                     <Card
-                        className={cardBaseStyles}
-                        onClick={() =>
-                           router.push(
-                              `/workspace/${recentlyAddedWorkspace.meta.workspace_uuid}`
-                           )
-                        }
+                     <Link
+                        href={`/workspace/${recentlyAddedWorkspace.meta.workspace_uuid}`}
+                        className={cardLinkStyles}
                      >
+                     <Card className={cardBaseStyles}>
                         <CardHeader className="flex flex-row items-center gap-2 relative z-10">
                            <Folder
                               className={`text-blue-500 ${iconWrapStyles}`}
@@ -285,6 +280,7 @@ export default function Dashboard() {
                            </>
                         </CardContent>
                      </Card>
+                     </Link>
                   )}
                </div>
             )}
