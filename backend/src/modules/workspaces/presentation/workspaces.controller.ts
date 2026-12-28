@@ -1,4 +1,4 @@
-import { NextFunction, Request, Response } from 'express';
+import { Request, Response } from 'express';
 
 import { AuthenticatedRequest } from '../../../shared/types';
 import { deleteWorkspaceById } from '../application/delete-workspace-by-id.usecase';
