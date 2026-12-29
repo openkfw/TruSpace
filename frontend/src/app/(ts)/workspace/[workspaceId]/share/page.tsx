@@ -1,6 +1,7 @@
 "use client";
 import { useContext, useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
+import { toast } from "react-toastify";
 
 import { useParams } from "next/navigation";
 import { useTranslations } from "next-intl";
@@ -32,11 +33,16 @@ export default function WorkspaceShare() {
 
    useEffect(() => {
       const loadUsersInWorkspace = async () => {
-         const usersInWorkspace = await getUsersInWorkspace(workspaceId);
-         setUsers(usersInWorkspace);
+         try {
+            const usersInWorkspace = await getUsersInWorkspace(workspaceId);
+            setUsers(usersInWorkspace);
+         } catch (error) {
+            console.error(error);
+            toast.error(translations("loadCollaboratorsError"));
+         }
       };
       loadUsersInWorkspace();
-   }, [workspaceId]);
+   }, [workspaceId, translations]);
 
    const emailValidation = register("email", {
       required: t("emailRequired"),
@@ -64,7 +70,8 @@ export default function WorkspaceShare() {
          setUsers(usersInWorkspace);
          reset();
       } catch (error) {
-         console.log(error);
+         console.error(error);
+         toast.error(translations("addCollaboratorError"));
       }
    };
 
@@ -74,7 +81,8 @@ export default function WorkspaceShare() {
          const updatedUsers = users.filter((user) => user.id !== id);
          setUsers(updatedUsers);
       } catch (error) {
-         console.log(error);
+         console.error(error);
+         toast.error(translations("removeCollaboratorError"));
       }
    };
 
