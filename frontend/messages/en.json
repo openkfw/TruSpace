@@ -491,7 +491,10 @@
     "addButton": "Add",
     "listOfCollaborators": "List of collaborators",
     "collaboratorAlreadyExists": "User with this email is already added as collaborator",
-    "publicWorkspaceTitle": "Workspace is public, adding users is disabled"
+    "publicWorkspaceTitle": "Workspace is public, adding users is disabled",
+    "loadCollaboratorsError": "Failed to load collaborators",
+    "addCollaboratorError": "Failed to add collaborator",
+    "removeCollaboratorError": "Failed to remove collaborator"
   },
   "backendHealth": {
     "errors_detected": "Errors detected",

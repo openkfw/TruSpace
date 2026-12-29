@@ -491,7 +491,10 @@
     "addButton": "Hinzufügen",
     "listOfCollaborators": "Liste der MitarbeiterInnen",
     "collaboratorAlreadyExists": "Diese/r MitarbeiterIn existiert bereits",
-    "publicWorkspaceTitle": "Der Arbeitsbereich ist öffentlich, das Hinzufügen von BenutzernInnen ist deaktiviert"
+    "publicWorkspaceTitle": "Der Arbeitsbereich ist öffentlich, das Hinzufügen von BenutzernInnen ist deaktiviert",
+    "loadCollaboratorsError": "Mitarbeitende konnten nicht geladen werden",
+    "addCollaboratorError": "Mitarbeitender konnte nicht hinzugefügt werden",
+    "removeCollaboratorError": "Mitarbeitender konnte nicht entfernt werden"
   },
   "backendHealth": {
     "errors_detected": "Fehler erkannt",

@@ -491,7 +491,10 @@
     "addButton": "Agregar",
     "listOfCollaborators": "Lista de empleados",
     "collaboratorAlreadyExists": "Este empleado ya existe",
-    "publicWorkspaceTitle": "El espacio de trabajo es público, agregar usuarios está deshabilitado"
+    "publicWorkspaceTitle": "El espacio de trabajo es público, agregar usuarios está deshabilitado",
+    "loadCollaboratorsError": "No se pudieron cargar los colaboradores",
+    "addCollaboratorError": "No se pudo agregar al colaborador",
+    "removeCollaboratorError": "No se pudo eliminar al colaborador"
   },
   "backendHealth": {
     "errors_detected": "Error detectado",
